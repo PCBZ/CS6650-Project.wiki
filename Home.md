@@ -1,1 +1,2 @@
-Welcome to the CS6550-Project wiki!
+### Project Proposal
+* [[https://github.com/PCBZ/CS6550-Project/wiki/Proposal]]
