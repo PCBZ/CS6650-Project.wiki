@@ -35,7 +35,7 @@ POST /social-graph/getFollowers
 ```protobuf
 message GetFollowersRequest {
   int64 user_id = 1;           // Required: ID of the user whose followers to retrieve
-  int32 limit = 2;             // Optional: Maximum number of followers to return (default: 10000)
+  int32 limit = 2;             // Optional: Maximum number of followers to return (default: 1000)
   int32 offset = 3;            // Optional: Pagination offset (default: 0)
 }
 ```
@@ -82,4 +82,37 @@ message Post {
   int64 timestamp = 4;
 }
 ```
+## Timeline Service
 
+### BatchWriteFeedPosts()
+#### Overview
+Optimized batch write operation for high-throughput fan-out, processing multiple posts or large follower lists efficiently.
+
+#### Endpoint
+```
+POST /timeline-service/batchWriteFeedPosts
+```
+#### Request Schema
+```protobuf
+message BatchWriteFeedPostsRequest {
+  repeated FeedWrite writes = 1;   // Required: Batch of write operations
+  bool async_mode = 2;             // Optional: Enable fire-and-forget mode (default: false)
+}
+
+message FeedWrite {
+  int64 post_id = 1;
+  int64 author_id = 2;
+  repeated int64 target_user_ids = 3;
+  int64 timestamp = 4;
+}
+```
+
+#### Response Schema
+```protobuf
+message BatchWriteFeedPostsResponse {
+  int32 total_success = 1;         // Total successful writes across all batches
+  int32 total_failed = 2;          // Total failed writes
+  map<int64, int32> success_by_post = 3;  // Success count per post_id
+  string error_message = 4;        // Error message if request failed
+}
+```
