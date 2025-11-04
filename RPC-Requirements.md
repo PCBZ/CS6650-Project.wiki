@@ -24,6 +24,30 @@ message GetFollowingResponse {
   string error_message = 4;        // Error message if request failed
 }
 ```
+### GetFollowers()
+##### Overview
+Retrieves the list of users who follow a specified user, used for fan-out operations when a post is created.
+#### Endpoint
+```
+POST /social-graph/getFollowers
+```
+#### Request Schema
+```protobuf
+message GetFollowersRequest {
+  int64 user_id = 1;           // Required: ID of the user whose followers to retrieve
+  int32 limit = 2;             // Optional: Maximum number of followers to return (default: 10000)
+  int32 offset = 3;            // Optional: Pagination offset (default: 0)
+}
+```
+#### Response Schema
+```protobuf
+message GetFollowersResponse {
+  repeated int64 user_ids = 1;     // List of follower user IDs
+  int32 total_count = 2;           // Total follower count before pagination
+  bool has_more = 3;               // Whether there are more results available
+  string error_message = 4;        // Error message if request failed
+}
+```
 
 ## Post Service
 
