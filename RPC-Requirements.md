@@ -47,7 +47,7 @@ message BatchGetPostsRequest {
 #### Response Schema
 ```Protobuf
 message BatchGetPostsResponse {
-  map<int64, repeated Post> user_posts = 1;  // 直接映射到Post列表
+  map<int64, repeated Post> user_posts = 1;
   string error_message = 2;
 }
 
