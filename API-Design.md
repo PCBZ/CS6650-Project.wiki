@@ -49,11 +49,15 @@ GET /api/users
     {
       "user_id": "12345",
       "username": "alice_smith",
+      "follower_count": 150,
+      "following_count": 75,
       "created_at": "2024-01-15T10:30:00Z"
     },
     {
       "user_id": "12346",
       "username": "bob_jones",
+      "follower_count": 89,
+      "following_count": 120,
       "created_at": "2024-01-14T09:15:00Z"
     }
   ],
