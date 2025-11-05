@@ -8,7 +8,7 @@ Create a new user account in the system.
 #### **Request Body**
 ```json
 {
-  "username": "string (required, 3-30 chars)",
+  "username": "string (required, 3-30 chars)"
 }
 ```
 
@@ -25,7 +25,7 @@ Create a new user account in the system.
 **Error (400 Bad Request)**
 ```json
 {
-  "error": "Username already exists",
+  "error": "Username already exists"
 }
 ```
 
@@ -61,7 +61,7 @@ GET /api/users
       "created_at": "2024-01-14T09:15:00Z"
     }
   ],
-  "total_count": 25000,
+  "total_count": 25000
 }
 ```
 
@@ -75,8 +75,8 @@ Create a follow relationship between two users.
 #### **Request Body**
 ```json
 {
-  "follower_user_id": "string (required)",
-  "target_user_id": "string (required)",
+  "follower_user_id": "12345",
+  "target_user_id": "12346",
   "action": "follow"
 }
 ```
@@ -87,7 +87,7 @@ Create a follow relationship between two users.
 ```json
 {
   "follower_id": 12345,
-  "following_id": 12346, 
+  "following_id": 12346,
   "created_at": "2024-01-15T11:45:00Z"
 }
 ```
@@ -95,14 +95,14 @@ Create a follow relationship between two users.
 **400 Bad Request**
 ```json
 {
-  "error": "Cannot follow yourself",
+  "error": "Cannot follow yourself"
 }
 ```
 
 **409 Conflict**
 ```json
 {
-  "error": "Already following this user",
+  "error": "Already following this user"
 }
 ```
 
@@ -124,9 +124,103 @@ Create a follow relationship between two users.
 }
 ```
 
+## 4. Get User Followers
+**Get user's followers list**
+
+### **Endpoint**
+GET /api/users/{user_id}/followers
+
+#### **Request Body**
+GET /api/users/12345/followers?limit=50
+
+#### **Response**
+**Success (200 OK)**
+```json
+{
+  "followers": [
+    {
+      "user_id": 101,
+      "username": "happy_runner_456"
+    },
+    {
+      "user_id": 102,
+      "username": "creative_builder_789"
+    }
+  ],
+  "total_count": 150,
+  "next_cursor": "eyJsYXN0X2lkIjoxMDJ9",
+  "has_more": true
+}
+```
+
+**Error (404 Not Found)**
+```json
+{
+  "error": "User not found",
+  "error_code": "USER_NOT_FOUND"
+}
+```
+
+**Error (500 Internal Server Error)**
+```json
+{
+  "error": "Failed to get followers",
+  "error_code": "INTERNAL_ERROR"
+}
+```
+
+## 5. Get User Following
+**Get user's following list**
+
+### **Endpoint**
+GET /api/users/{user_id}/following
+
+#### **Request Body**
+GET /api/users/12345/following?limit=50
+
+#### **Response**
+**Success (200 OK)**
+```json
+{
+  "following": [
+    {
+      "user_id": 201,
+      "username": "brilliant_artist_111"
+    },
+    {
+      "user_id": 202,
+      "username": "super_developer_222"
+    },
+    {
+      "user_id": 203,
+      "username": "excellent_designer_333"
+    }
+  ],
+  "total_count": 75,
+  "next_cursor": "eyJsYXN0X2lkIjoyMDN9",
+  "has_more": true
+}
+```
+
+**Error (404 Not Found)**
+```json
+{
+  "error": "User not found",
+  "error_code": "USER_NOT_FOUND"
+}
+```
+
+**Error (500 Internal Server Error)**
+```json
+{
+  "error": "Failed to get following",
+  "error_code": "INTERNAL_ERROR"
+}
+```
+
 ---
 
-## 📝 **4. Create Post**
+## 📝 **6. Create Post**
 
 ### **POST /api/posts**
 Create a new post and trigger fan-out to followers' timelines.
@@ -147,20 +241,20 @@ Create a new post and trigger fan-out to followers' timelines.
   "post_id": "post_789",
   "user_id": 12345,
   "content": "Beautiful sunset today! 🌅",
-  "created_at": "2024-01-15T18:30:00Z",
+  "created_at": "2024-01-15T18:30:00Z"
 }
 ```
 
 **Error (400 Bad Request)**
 ```json
 {
-  "error": "Content cannot be empty",
+  "error": "Content cannot be empty"
 }
 ```
 
 ---
 
-## 📱 **5. Get Timeline**
+## 📱 **7. Get Timeline**
 
 ### **GET /api/timeline/{user_id}**
 Retrieve the timeline for a specific user (posts from users they follow).
@@ -184,18 +278,18 @@ Retrieve the timeline for a specific user (posts from users they follow).
     {
       "post_id": "post_790",
       "user_id": 12345,
-      "username": "alice_smith", 
+      "username": "alice_smith",
       "content": "Working on an exciting new project",
       "created_at": "2024-01-15T16:30:00Z"
     }
   ],
-  "total_count": 156,
+  "total_count": 156
 }
 ```
 
 **Error (404 Not Found)**
 ```json
 {
-  "error": "User not found",
+  "error": "User not found"
 }
 ```
