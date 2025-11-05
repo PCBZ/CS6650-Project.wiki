@@ -100,10 +100,11 @@ message BatchWriteFeedPostsRequest {
 }
 
 message FeedWrite {
-  int64 post_id = 1;
-  int64 author_id = 2;
-  repeated int64 target_user_ids = 3;
-  int64 timestamp = 4;
+  int64 post_id = 1;               
+  int64 author_id = 2;                 // author of the post
+  repeated int64 target_user_ids = 3;  // the user receive the post
+  string content = 4;                  // content of the post
+  int64 timestamp = 5;
 }
 ```
 
