@@ -36,7 +36,7 @@ asynchronous messaging through AWS SQS for write-heavy operations.
 | Attribute | Regular Users | Influencers | Celebrities |
 |-----------|---------------|-------------|-------------|
 | **Percentage** | 85% | 14% | 1% |
-| **Follower Count** | 10-100 | 1,000-10,000 | 50,000-500,000 |
+| **Follower Count** | 10-100 | 100-50,000 | 50,000-500,000 |
 | **Following Count** | 50-200 | 100-500 | 50-200 |
 
 - **Read-Write Ratio**: 9:1
