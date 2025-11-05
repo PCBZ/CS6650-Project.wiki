@@ -128,10 +128,10 @@ Create a follow relationship between two users.
 **Get user's followers list**
 
 ### **Endpoint**
-GET /api/users/{user_id}/followers
+GET /api/{user_id}/followers
 
 #### **Request Body**
-GET /api/users/12345/followers?limit=50
+GET /api/12345/followers?limit=50
 
 #### **Response**
 **Success (200 OK)**
@@ -173,10 +173,10 @@ GET /api/users/12345/followers?limit=50
 **Get user's following list**
 
 ### **Endpoint**
-GET /api/users/{user_id}/following
+GET /api/{user_id}/following
 
 #### **Request Body**
-GET /api/users/12345/following?limit=50
+GET /api/12345/following?limit=50
 
 #### **Response**
 **Success (200 OK)**
