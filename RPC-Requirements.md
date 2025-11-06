@@ -1,52 +1,60 @@
+## Users
+
+### BatchGetUserInfo
+#### Overview
+Retrieves basic user information (username) for a list of user IDs. Used by Social Graph Service to enrich follower/following lists with usernames.
+#### Endpoint
+```
+POST /user-service/batchGetUserInfo
+```
+
+#### Request Schema
+```protobuf
+message BatchGetUserInfoRequest {
+  repeated int64 user_ids = 1;  // Required: List of user IDs to retrieve (Max: 100)
+}
+```
+
+#### Response Schema
+```protobuf
+message BatchGetUserInfoResponse {
+  map users = 1;     // Map of user_id to user information
+  repeated int64 not_found = 2;       // List of user IDs that were not found
+  string error_code = 3;              // Error code if request failed
+  string error_message = 4;           // Error message if request failed
+}
+
+message UserInfo {
+  int64 user_id = 1;                  // User ID
+  string username = 2;                // Username
+}
+```
+
+#### Success Response Example
+```json
+{
+  "users": {
+    "101": {
+      "user_id": 101,
+      "username": "alice_smith"
+    },
+    "102": {
+      "user_id": 102,
+      "username": "bob_jones"
+    },
+    "103": {
+      "user_id": 103,
+      "username": "charlie_brown"
+    }
+  },
+  "not_found": [999],
+  "error_code": "",
+  "error_message": ""
+}
+```
+
+
 ## Social Graph
-
-
-### **GetFollowerCount()**
-
-#### **Overview**
-Retrieves the total number of followers for a specified user. This count represents how many other users are following the given user.
-
-#### **Endpoint**
-`POST /social-graph/getFollowerCount`
-
-#### **Request Schema**
-```protobuf
-message GetFollowerCountRequest {
-  int64 user_id = 1;           // Required: ID of the user to get follower count for
-}
-```
-
-#### **Response Schema**
-```protobuf
-message GetFollowerCountResponse {
-  int64 user_id = 1;           // The user ID from the request
-  int32 follower_count = 2;    // Total number of followers
-}
-```
-
-### **GetFollowingCount()**
-
-#### **Overview**
-Retrieves the total number of users that a specified user is following. This count represents how many other users the given user has chosen to follow.
-
-#### **Endpoint**
-`POST /social-graph/getFollowingCount`
-
-#### **Request Schema**
-```protobuf
-message GetFollowingCountRequest {
-  int64 user_id = 1;           // Required: ID of the user to get following count for
-}
-```
-
-#### **Response Schema**
-```protobuf
-message GetFollowingCountResponse {
-  int64 user_id = 1;           // The user ID from the request
-  int32 following_count = 2;   // Total number of users being followed
-}
-```
-
 
 ### GetFollowing()
 #### Overview
