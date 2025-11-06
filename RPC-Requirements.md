@@ -1,22 +1,22 @@
 ## Social Graph
 
 
-## **GetFollowerCount()**
+### **GetFollowerCount()**
 
-### **Overview**
+#### **Overview**
 Retrieves the total number of followers for a specified user. This count represents how many other users are following the given user.
 
-### **Endpoint**
+#### **Endpoint**
 `POST /social-graph/getFollowerCount`
 
-### **Request Schema**
+#### **Request Schema**
 ```protobuf
 message GetFollowerCountRequest {
   int64 user_id = 1;           // Required: ID of the user to get follower count for
 }
 ```
 
-### **Response Schema**
+#### **Response Schema**
 ```protobuf
 message GetFollowerCountResponse {
   int64 user_id = 1;           // The user ID from the request
@@ -24,22 +24,22 @@ message GetFollowerCountResponse {
 }
 ```
 
-## **GetFollowingCount()**
+### **GetFollowingCount()**
 
-### **Overview**
+#### **Overview**
 Retrieves the total number of users that a specified user is following. This count represents how many other users the given user has chosen to follow.
 
-### **Endpoint**
+#### **Endpoint**
 `POST /social-graph/getFollowingCount`
 
-### **Request Schema**
+#### **Request Schema**
 ```protobuf
 message GetFollowingCountRequest {
   int64 user_id = 1;           // Required: ID of the user to get following count for
 }
 ```
 
-### **Response Schema**
+#### **Response Schema**
 ```protobuf
 message GetFollowingCountResponse {
   int64 user_id = 1;           // The user ID from the request
