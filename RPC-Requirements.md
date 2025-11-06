@@ -1,5 +1,64 @@
 ## Social Graph
 
+Based on your feedback, here's the updated documentation without error messages:
+
+---
+
+## **GetFollowerCount()**
+
+### **Overview**
+Retrieves the total number of followers for a specified user. This count represents how many other users are following the given user.
+
+### **Endpoint**
+`POST /social-graph/getFollowerCount`
+
+### **Request Schema**
+```protobuf
+message GetFollowerCountRequest {
+  int64 user_id = 1;           // Required: ID of the user to get follower count for
+}
+```
+
+### **Response Schema**
+```protobuf
+message GetFollowerCountResponse {
+  int64 user_id = 1;           // The user ID from the request
+  int32 follower_count = 2;    // Total number of followers
+}
+```
+
+---
+
+## **GetFollowingCount()**
+
+### **Overview**
+Retrieves the total number of users that a specified user is following. This count represents how many other users the given user has chosen to follow.
+
+### **Endpoint**
+`POST /social-graph/getFollowingCount`
+
+### **Request Schema**
+```protobuf
+message GetFollowingCountRequest {
+  int64 user_id = 1;           // Required: ID of the user to get following count for
+}
+```
+
+### **Response Schema**
+```protobuf
+message GetFollowingCountResponse {
+  int64 user_id = 1;           // The user ID from the request
+  int32 following_count = 2;   // Total number of users being followed
+}
+```
+
+---
+
+### **Implementation Notes**
+- Both methods currently return placeholder value `0` in main.go (lines 351-360)
+- These functions need to be replaced with actual RPC calls to the follower/social-graph service
+- The functions are called in `getUsersHandler()` to populate the `FollowerCount` and `FollowingCount` fields for each user
+
 ### GetFollowing()
 #### Overview
 Retrieves the list of users that a specified user follows, with optional filtering by minimum follower count and result limiting.
