@@ -1,8 +1,5 @@
 ## Social Graph
 
-Based on your feedback, here's the updated documentation without error messages:
-
----
 
 ## **GetFollowerCount()**
 
@@ -27,8 +24,6 @@ message GetFollowerCountResponse {
 }
 ```
 
----
-
 ## **GetFollowingCount()**
 
 ### **Overview**
@@ -52,12 +47,6 @@ message GetFollowingCountResponse {
 }
 ```
 
----
-
-### **Implementation Notes**
-- Both methods currently return placeholder value `0` in main.go (lines 351-360)
-- These functions need to be replaced with actual RPC calls to the follower/social-graph service
-- The functions are called in `getUsersHandler()` to populate the `FollowerCount` and `FollowingCount` fields for each user
 
 ### GetFollowing()
 #### Overview
