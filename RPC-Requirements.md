@@ -105,6 +105,28 @@ message GetFollowersResponse {
 }
 ```
 
+### GetFollowersCount()
+#### Overview
+Retrieves the follower count for a specified user.
+#### Endpoint
+```
+POST /social-graph/getFollowersCount
+```
+#### Request Schema
+```protobuf
+message GetFollowersCountRequest {
+  int64 user_id = 1;           // Required: ID of the user whose follower count to retrieve
+}
+```
+#### Response Schema
+```protobuf
+message GetFollowersCountResponse {
+  int64 user_id = 1;           // User ID from the request
+  int32 followers_count = 2;   // Number of followers this user has
+  string error_message = 3;    // Error message if request failed
+}
+```
+
 ## Post Service
 
 ### BatchGetPosts()
