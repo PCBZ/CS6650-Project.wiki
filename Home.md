@@ -6,3 +6,5 @@
 * [[https://github.com/PCBZ/CS6550-Project/wiki/Jobs-Division]]
 ### RPC Requirement
 * [[https://github.com/PCBZ/CS6550-Project/wiki/RPC-Requirements]]
+### Queue Requirement
+* [[https://github.com/PCBZ/CS6550-Project/wiki/Queue-Requirements]]
