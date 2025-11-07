@@ -5,7 +5,7 @@
 {
   "event_type": "FeedWrite",
   "author_id": 118,                           // author of the post
-  "target_user_ids": [2001, 2002, 2003, 2004],// the follower lists receive the post (default: 10000)
+  "target_user_ids": [2001, 2002, 2003, 2004],// the follower lists receive the post (default: 1000)
   "content": "Weekend meetup highlights!",    // content of the post
   "created_time": "2024-11-04T21:00:00Z"，
 }
