@@ -1,4 +1,4 @@
-# Project Plan
+# Jobs Division
 
 ## **Project Overview**
 **Objective**: Compare Push vs Pull vs Hybrid fan-out algorithms in a distributed social media system  
