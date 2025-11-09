@@ -4,7 +4,7 @@
 
 **Project Goal**: Design and implement a distributed social media platform demonstrating core distributed systems concepts including fan-out algorithms, CAP theorem trade-offs, and horizontal scaling strategies.
 
-**Architecture Overview**: Four-microservice system (User, Post, Social Graph, Timeline Services) deployed on AWS ECS Fargate with Infrastructure as Code using Terraform.
+**Architecture Overview**: 4-microservice system (User, Post, Social Graph, Timeline Services) deployed on AWS ECS Fargate with Infrastructure as Code using Terraform.
 
 **Key Deliverables**: 
 - Timeline generation with 3 fan-out strategies (Push, Pull, Hybrid)
