@@ -134,6 +134,23 @@ graph TB
 
 ## 5. Experiments
 
+**User Scales**  
+```mermaid
+xychart-beta
+    title "Test User Scales"
+    x-axis ["5K Users", "25K Users", "100K Users"]
+    y-axis "User Count (thousands)" 0 --> 120
+    bar [5, 25, 100]
+```
+
+**User Distribution**
+```mermaid
+pie title User Distribution in Social Media Platform
+    "Regular Users (85%)" : 85
+    "Influencers (14%)" : 14
+    "Celebrities (1%)" : 1
+```
+
 ### 5.1 Fan-out Algorithm Performance Comparison
 
 **Research Question**: How do different fan-out strategies perform under varying user loads and social graph characteristics?
