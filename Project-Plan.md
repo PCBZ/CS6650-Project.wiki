@@ -129,7 +129,7 @@ graph TB
 
 ### Development & Testing
 - **Load Testing**: Locust
-- **Version Control**: GitHub with Kanban project management
+- **Version Control**: GitHub with Kanban project management. [[https://github.com/users/PCBZ/projects/4]]
 - **Containerization**: Docker with ARM64/AMD64 support
 
 ## 5. Core Experiments
