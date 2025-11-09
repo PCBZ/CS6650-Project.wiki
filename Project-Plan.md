@@ -132,39 +132,51 @@ graph TB
 - **Version Control**: GitHub with Kanban project management
 - **Containerization**: Docker with ARM64/AMD64 support
 
-## 5. Experiments
+## 5. Core Experiments
 
-**User Scales**  
-```mermaid
-xychart-beta
-    title "Test User Scales"
-    x-axis ["5K Users", "25K Users", "100K Users"]
-    y-axis "User Count (thousands)" 0 --> 120
-    bar [5, 25, 100]
-```
+We will tests with 3 user scales： 5K, 25K, 100K. User distribution:  
 
-**User Distribution**
-```mermaid
-pie title User Distribution in Social Media Platform
-    "Regular Users (85%)" : 85
-    "Influencers (14%)" : 14
-    "Celebrities (1%)" : 1
-```
+Attribute | Regular Users | Influencers | Celebrities
+-- | -- | -- | --
+Percentage | 85% | 14% | 1%
+Follower Count | 10-100 | 100-50,000 | 50,000-500,000
+Following Count | 50-200 | 100-500 | 50-200
 
-### 5.1 Fan-out Algorithm Performance Comparison
 
-**Research Question**: How do different fan-out strategies perform under varying user loads and social graph characteristics?
+### 5.1 Push Fan-out Model
 
-**Metrics to Measure:**
-- Timeline generation latency (p50, p90, p99)
-- System throughput (requests/second)
-- Storage requirements
-- CPU and memory utilization
+**Objective**: Evaluate pre-computed timeline performance
+**Implementation**: 
+- Timeline updates pushed to all followers upon post creation
+- Timeline reads require zero additional computation
+**Test Scenarios**: 5K, 25K, 100K users
+**Key Metrics**: 
+- Write latency (post creation time)
+- Read latency (timeline retrieval)
+- Storage requirements per user
+- System throughput
 
-**Test Variables:**
-- User count: 5K, 25K, 100K users
-- Follower distribution patterns
-- Post frequency rates
-- Celebrity user ratios
+### 5.2 Pull Fan-out Model
+**Objective**: Evaluate on-demand timeline generation performance
+**Implementation**:
+- Timeline generated dynamically when user requests it
+- Requires aggregation of posts from all followed users
+**Test Scenarios**: 5K, 25K, 100K users  
+**Key Metrics**:
+- Read latency (timeline generation time)
+- Write latency (post creation time)
+- CPU utilization during reads
+- Database query complexity
 
-**Hypothesis**: Hybrid approach will optimize performance for both celebrity and regular users while minimizing resource consumption.
+### 5.3 Hybird Fan-out Model
+**Objective**: Evaluate combined approach with celebrity threshold
+**Implementation**:
+- Regular users (<50K followers): Push model
+- Celebrity users (≥50K followers): Pull model
+- Dynamic switching based on follower count
+**Test Scenarios**: 5K, 25K, 100K users
+**Key Metrics**:
+- Mixed read/write latency
+- Resource optimization
+- Algorithm switching overhead
+- Overall system efficiency
