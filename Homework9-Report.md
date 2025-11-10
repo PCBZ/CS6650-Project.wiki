@@ -26,7 +26,7 @@ Service mesh setup and testing
 ### Phase 3: Experiment Execution (Week 4)
 ## Recent Progress
 - User Service:
-- Social-Graph Service:
+- Social-Graph Service: Defines tier-based segmentation (small, medium, big, top), generates following/follower relationships using power law rules; Utilizes DynamoDB for storing user relationship data.; API endpoints are functional: followers/following lists, relationship checks, etc; Integrated ECS, ECR, ALB, and DynamoDB via Terraform modules, deployed successfully on AWS Innovation Sandbox.
 - Post Service:
 - Timeline Service: Finished main logic development; tested API connected; Deployed successfully on AWS Innovation Sandbox.
 
