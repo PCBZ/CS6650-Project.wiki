@@ -142,15 +142,19 @@ Percentage | 85% | 14% | 1%
 Follower Count | 10-100 | 100-50,000 | 50,000-500,000
 Following Count | 50-200 | 100-500 | 50-200
 
-- Post Inconsistency  
+- Post Inconsistency
+
   **Overview**: Post different scale, request timline retrievel time.
   **Result**: Different scales with inconsistency ratio. 
 - Timeline Retrievel Time  
+
   **Overview**: Locust test
   **Result**: Response time.
 - Database Storage  
+
   **Overview**: Calculate database storage.
   **Result**: Different scale Post-service and Timeline-service DynamoDB
 - Throughput, AutoScale  
+
   **Overview**: Test different load RPS
   **Result**: RPS and ECS count.
