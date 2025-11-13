@@ -142,41 +142,15 @@ Percentage | 85% | 14% | 1%
 Follower Count | 10-100 | 100-50,000 | 50,000-500,000
 Following Count | 50-200 | 100-500 | 50-200
 
-
-### 5.1 Push Fan-out Model
-
-**Objective**: Evaluate pre-computed timeline performance
-**Implementation**: 
-- Timeline updates pushed to all followers upon post creation
-- Timeline reads require zero additional computation
-**Test Scenarios**: 5K, 25K, 100K users
-**Key Metrics**: 
-- Write latency (post creation time)
-- Read latency (timeline retrieval)
-- Storage requirements per user
-- System throughput
-
-### 5.2 Pull Fan-out Model
-**Objective**: Evaluate on-demand timeline generation performance
-**Implementation**:
-- Timeline generated dynamically when user requests it
-- Requires aggregation of posts from all followed users
-**Test Scenarios**: 5K, 25K, 100K users  
-**Key Metrics**:
-- Read latency (timeline generation time)
-- Write latency (post creation time)
-- CPU utilization during reads
-- Database query complexity
-
-### 5.3 Hybird Fan-out Model
-**Objective**: Evaluate combined approach with celebrity threshold
-**Implementation**:
-- Regular users (<50K followers): Push model
-- Celebrity users (≥50K followers): Pull model
-- Dynamic switching based on follower count
-**Test Scenarios**: 5K, 25K, 100K users
-**Key Metrics**:
-- Mixed read/write latency
-- Resource optimization
-- Algorithm switching overhead
-- Overall system efficiency
+- Post Inconsistency
+  **Overview**: Post different scale, request timline retrievel time.
+  **Result**: Different scales with inconsistency ratio. 
+- Timeline Retrievel Time
+  **Overview**: Locust test
+  **Result**: Response time.
+- Database Storage
+  **Overview**: Calculate database storage.
+  **Result**: Different scale Post-service and Timeline-service DynamoDB
+- Throughput, AutoScale
+  **Overview**: Test different load RPS
+  **Result**: RPS and ECS count.
