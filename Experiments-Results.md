@@ -8,3 +8,5 @@
 |    push    |     45ms     |      43ms     |      48ms      |
 |    pull    |     50ms     |     200ms     |     3200ms     |
 |   hybrid   |     52ms     |     130ms     |     2200ms     |     
+
+<img width="1200" height="800" alt="Fan-Out_Comparison" src="https://github.com/user-attachments/assets/5fc603ca-53ad-4650-9271-333d5eb177ce" />
