@@ -53,5 +53,5 @@
 | Timeline items per user   | 737.27  | 0       | 695.51  |
 | Post items per user       | 0       | 9.26    | 0.26    |
 <img width="1200" height="800" alt="strategy_comparison" src="https://github.com/user-attachments/assets/8e520943-a23b-455b-8596-ee3106277410" />
-<img width="1200" height="500" alt="strategy_tradeoffs" src="https://github.com/user-attachments/assets/48091769-5dd3-458c-8014-521eb271ad80" />
+<img width="1200" height="450" alt="strategy_tradeoffs" src="https://github.com/user-attachments/assets/48091769-5dd3-458c-8014-521eb271ad80" />
 
