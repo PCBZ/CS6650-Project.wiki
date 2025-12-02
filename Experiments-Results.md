@@ -75,3 +75,21 @@ Tests 200 users sending 2000 posts in total concurrently and right after the com
 <img width="1200" height="800" alt="strategy_comparison" src="https://github.com/user-attachments/assets/8e520943-a23b-455b-8596-ee3106277410" />
 <img width="1200" height="450" alt="strategy_tradeoffs" src="https://github.com/user-attachments/assets/48091769-5dd3-458c-8014-521eb271ad80" />
 
+## Throughput, AutoScale test
+<img width="4170" height="5369" alt="autoscaling_behavior" src="https://github.com/user-attachments/assets/cd671415-cb88-4926-bac3-1213b8476684" />
+
+<img width="4172" height="1769" alt="failure_rate_comparison" src="https://github.com/user-attachments/assets/861d69e9-55ab-46f6-a8fc-d801fe8552fc" />
+
+<img width="4171" height="2966" alt="rps_comparison" src="https://github.com/user-attachments/assets/1ef101c0-972a-409e-8dbd-561aceb5d238" />
+
+<img width="3980" height="3368" alt="pull_complete_analysis" src="https://github.com/user-attachments/assets/c51a12cf-850f-41e3-99e0-986602314e39" />
+
+<img width="3934" height="3368" alt="push_complete_analysis" src="https://github.com/user-attachments/assets/2ca406cf-8529-4cf3-84d8-45ba7f70d958" />
+
+<img width="4772" height="2966" alt="response_time_comparison" src="https://github.com/user-attachments/assets/0ef5ae55-c423-4e4e-becc-8fe7693cec64" />
+
+<img width="4171" height="2966" alt="rps_comparison" src="https://github.com/user-attachments/assets/e4f90def-ca07-4d1f-9122-7f51a95716f9" />
+
+<img width="3780" height="2040" alt="summary_table" src="https://github.com/user-attachments/assets/7e1b66e3-e6c5-4ea9-970c-a42c398b099e" />
+
+<img width="4171" height="1767" alt="throughput_bar_comparison" src="https://github.com/user-attachments/assets/99441550-6b9c-442f-b53d-cba0f47f6d66" />
