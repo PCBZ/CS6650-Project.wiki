@@ -76,20 +76,24 @@ Tests 200 users sending 2000 posts in total concurrently and right after the com
 <img width="1200" height="450" alt="strategy_tradeoffs" src="https://github.com/user-attachments/assets/48091769-5dd3-458c-8014-521eb271ad80" />
 
 ## Throughput, AutoScale test
-<img width="4170" height="5369" alt="autoscaling_behavior" src="https://github.com/user-attachments/assets/cd671415-cb88-4926-bac3-1213b8476684" />
+<img width="4170" height="1600" alt="autoscaling_behavior" src="https://github.com/user-attachments/assets/6fe57207-5cf4-410b-8eee-9115c459a81b" />
 
-<img width="4172" height="1769" alt="failure_rate_comparison" src="https://github.com/user-attachments/assets/861d69e9-55ab-46f6-a8fc-d801fe8552fc" />
 
-<img width="4171" height="2966" alt="rps_comparison" src="https://github.com/user-attachments/assets/1ef101c0-972a-409e-8dbd-561aceb5d238" />
+<img width="4172" height="550" alt="failure_rate_comparison" src="https://github.com/user-attachments/assets/b2aaba27-f48f-4db9-b643-f1ee20cb5faa" />
 
-<img width="3980" height="3368" alt="pull_complete_analysis" src="https://github.com/user-attachments/assets/c51a12cf-850f-41e3-99e0-986602314e39" />
+<img width="3980" height="1050" alt="hybrid_complete_analysis" src="https://github.com/user-attachments/assets/475cd43c-00a7-4193-9551-b7521631c0f5" />
 
-<img width="3934" height="3368" alt="push_complete_analysis" src="https://github.com/user-attachments/assets/2ca406cf-8529-4cf3-84d8-45ba7f70d958" />
+<img width="3980" height="1050" alt="pull_complete_analysis" src="https://github.com/user-attachments/assets/42959fdc-7340-43f9-9b1b-74d29890e5bd" />
 
-<img width="4772" height="2966" alt="response_time_comparison" src="https://github.com/user-attachments/assets/0ef5ae55-c423-4e4e-becc-8fe7693cec64" />
+<img width="3934" height="1050" alt="push_complete_analysis" src="https://github.com/user-attachments/assets/3ed1405a-3a34-4f79-a2af-8e101321b053" />
 
-<img width="4171" height="2966" alt="rps_comparison" src="https://github.com/user-attachments/assets/e4f90def-ca07-4d1f-9122-7f51a95716f9" />
 
-<img width="3780" height="2040" alt="summary_table" src="https://github.com/user-attachments/assets/7e1b66e3-e6c5-4ea9-970c-a42c398b099e" />
+<img width="4772" height="790" alt="response_time_comparison" src="https://github.com/user-attachments/assets/3d634120-dd87-4f30-bca4-1b852f4afe00" />
 
-<img width="4171" height="1767" alt="throughput_bar_comparison" src="https://github.com/user-attachments/assets/99441550-6b9c-442f-b53d-cba0f47f6d66" />
+
+<img width="4171" height="890" alt="rps_comparison" src="https://github.com/user-attachments/assets/228c39a6-387d-4014-8cca-5bcfa3c29514" />
+
+<img width="3780" height="700" alt="summary_table" src="https://github.com/user-attachments/assets/6028303a-80bd-4da1-af87-fb6e9fe36223" />
+
+<img width="4171" height="600" alt="throughput_bar_comparison" src="https://github.com/user-attachments/assets/ff3f751b-2c03-41c3-96c9-d08972c0fd33" />
+
