@@ -1,3 +1,23 @@
+## Post Inconsistency
+### Data Environment Settings
+Tests 200 users sending 2000 posts in total concurrently and right after the completion using timeline service to retrieve the feed content under post and pull strategy respectively
+### Missing Rate
+| algorithms   |     Pull     |      Push     | 
+---------------|--------------|---------------|
+| missing rate |     38%      |      100%     |      
+
+### Missing Content
+1. Pull
+<img width="664" height="730" alt="image" src="https://github.com/user-attachments/assets/cb872e7d-c339-4eaa-a59f-24346ea0a288" />
+
+2. Push
+<img width="472" height="1304" alt="image" src="https://github.com/user-attachments/assets/e4bd8306-e6a5-4b54-89ba-5a55e66eec02" />
+
+### Insights
+<p>When using Pull-based model, Pull mode calls PostRepository.GetPostByUserID(), which is basically a DynamoDB query on the user_id-index GSI to fetch all the posts. DynamoDB only guarantees eventual consistency on GSIs, so right after 2000 concurrent writes there’s a propagation lag before those items become visible on the GSI. We also noticed there are some jump in the order of the missing posts when retrieve the timeline, thats also prove that we’re merging whatever the index happened to return at that moment, not because the posts are not saved in the database</p>
+<p>While using Push-based model, the Fan-out runs asynchronously through SNS/SQS, so the test hits /api/timeline before the background writes finish. When we’re creating thousands of posts at high concurrency, those goroutines queue up and SQS/Dynamo writes can take seconds. The test immediately checks the timeline window and sees only older entries, so every new content is reported missing.</p>
+<p>To sum up, the pull strategy supports more real-time retrieval because data is written to the database immediately. In contrast, the push strategy may introduce additional latency, as it relies on asynchronous processing and can involve queued updates.</p>
+
 ## Timeline Retrievel Time
 ### Data Environment Settings
 1. Tests 3 different users timeline get API response time: 10 following, 100 following, and 1600 following. Each following user has 10 posts.
