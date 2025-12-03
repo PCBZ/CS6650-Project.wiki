@@ -30,7 +30,7 @@ graph TB
     
     subgraph "Data Layer"
         US --> RDS[(RDS PostgreSQL<br/>User Profiles<br/>Authentication)]
-        SGS --> Neptune[(Neptune Graph DB<br/>Social Relationships<br/>Follow/Following)]
+        SGS --> DDB3[(DynamoDB<br/>Social Relationships)]
         PS --> DDB1[(DynamoDB<br/>Posts Storage)]
         TS --> DDB2[(DynamoDB<br/>Timeline Cache)]
     end
