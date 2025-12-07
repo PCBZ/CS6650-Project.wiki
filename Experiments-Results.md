@@ -29,7 +29,7 @@ Tests 200 users sending 2000 posts in total concurrently and right after the com
 |    pull    |     50ms     |     200ms     |     3200ms     |
 |   hybrid   |     52ms     |     130ms     |     2200ms     |     
 
-<img width="1200" height="800" alt="Fan-Out_Comparison" src="https://github.com/user-attachments/assets/5fc603ca-53ad-4650-9271-333d5eb177ce" />
+<img width="1200" height="800" alt="Figure_1" src="https://github.com/user-attachments/assets/473e7b91-7239-4421-a232-557664d1a627" />
 
 
 ## Database Storage
