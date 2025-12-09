@@ -1,5 +1,5 @@
 ## Post Inconsistency
-### Data Environment Settings
+### Data Environment Settings 1
 Tests 200 users sending 2000 posts in total concurrently and right after the completion using timeline service to retrieve the feed content under post and pull strategy respectively
 ### Missing Rate
 | algorithms   |     Pull     |      Push     | 
@@ -13,9 +13,24 @@ Tests 200 users sending 2000 posts in total concurrently and right after the com
 2. Push
 <img width="472" height="1304" alt="image" src="https://github.com/user-attachments/assets/e4bd8306-e6a5-4b54-89ba-5a55e66eec02" />
 
+### Data Environment Settings 2
+Tests 200 users sending 200 posts in total concurrently to simulate real following behaviour, 50 were sending by regular users (push) and 150 were sending by celebrity users (pull) and right after the completion using timeline service to retrieve the feed content under hybrid strategy respectively
+### Missing Rate
+| algorithms   |     Pull     |      Push     | 
+---------------|--------------|---------------|
+| missing rate |    8.89%     |       60%     |      
+
+### Missing Content
+1. Celebrity (Pull)
+<img width="688" height="178" alt="image" src="https://github.com/user-attachments/assets/804c96b0-e0ed-4018-b3b1-5174efea42be" />
+
+2. Regular (Push)
+<img width="746" height="208" alt="image" src="https://github.com/user-attachments/assets/c5f5b4a6-0b9d-43e6-a554-84d8a5b01656" />
+
 ### Insights
 <p>When using Pull-based model, Pull mode calls PostRepository.GetPostByUserID(), which is basically a DynamoDB query on the user_id-index GSI to fetch all the posts. DynamoDB only guarantees eventual consistency on GSIs, so right after 2000 concurrent writes there’s a propagation lag before those items become visible on the GSI. We also noticed there are some jump in the order of the missing posts when retrieve the timeline, thats also prove that we’re merging whatever the index happened to return at that moment, not because the posts are not saved in the database</p>
 <p>While using Push-based model, the Fan-out runs asynchronously through SNS/SQS, so the test hits /api/timeline before the background writes finish. When we’re creating thousands of posts at high concurrency, those goroutines queue up and SQS/Dynamo writes can take seconds. The test immediately checks the timeline window and sees only older entries, so every new content is reported missing.</p>
+<p>This pattern is also confirmed in Setting 2, where we tested with 50 regular-user posts (processed via the push strategy under the hybrid mode) and 150 celebrity-user posts (processed via the pull strategy) that simulated the real life cases. The celebrity posts exhibited a significantly lower missing rate. This suggests that the queueing behavior introduces additional delay before posts can be retrieved by the timeline service, resulting in higher latency and more opportunities for missing posts.</p>
 <p>To sum up, the pull strategy supports more real-time retrieval because data is written to the database immediately. In contrast, the push strategy may introduce additional latency, as it relies on asynchronous processing and can involve queued updates.</p>
 
 ## Timeline Retrievel Time
