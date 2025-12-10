@@ -81,24 +81,61 @@ Tests 200 users sending 2000 posts in total concurrently and right after the com
 <img width="1200" height="450" alt="strategy_tradeoffs" src="https://github.com/user-attachments/assets/48091769-5dd3-458c-8014-521eb271ad80" />
 
 ## Throughput, AutoScale test
-<img width="4170" height="1600" alt="autoscaling_behavior" src="https://github.com/user-attachments/assets/6fe57207-5cf4-410b-8eee-9115c459a81b" />
+### Test Configuration
+- Users: 1500 concurrent
+- Spawn rate: 20 users/second
+- Duration: 20 minutes
+- Services: Post (1024MB), Timeline, User, Social Graph, Web
+- Social Graph: 1500 users, ~140k relationships (power-law)
 
+### PUSH (SNS fan-out)
+- Requests: ~392,025 (Aggregated)
+- Failures: 0 (0.00%)
+- Throughput: ~326.8 req/s (Aggregated)
+- Read (timeline): Median ~51ms, P95 ~7.8s, P99 ~11s
+- Write (post): Median ~34ms
+- Behavior: Writes are asynchronous, timelines precomputed; high reliability and stable performance.
+<img width="518" height="258" alt="image" src="https://github.com/user-attachments/assets/c7df5920-0d8b-4632-bc11-38c1122a7e9f" />
+<img width="507" height="267" alt="image" src="https://github.com/user-attachments/assets/a7b7413e-0965-4be7-baf7-05c993eafa14" />
+<img width="496" height="270" alt="image" src="https://github.com/user-attachments/assets/e599cbe4-7634-4a88-90cb-24eaf81a2cab" />
+<img width="1076" height="275" alt="image" src="https://github.com/user-attachments/assets/2ef8d0f7-3870-4a8a-9a35-9f0250fb61c2" />
 
-<img width="4172" height="550" alt="failure_rate_comparison" src="https://github.com/user-attachments/assets/b2aaba27-f48f-4db9-b643-f1ee20cb5faa" />
+### PULL (on-demand aggregation)
+- Requests: ~143,283 (Aggregated)
+- Failures: ~98,641 (≈68.8% overall; Read ~61.37%, Write ~98.84%)
+- Throughput: ~129.3 req/s (Aggregated)
+- Read (timeline): Median ~7.6s, high tail latencies; frequent timeouts under load
+- Write (post): Median ~110ms, but extremely high failure rate
+- Behavior: Reads aggregate multiple sources on demand; degrades sharply with high followings and concurrency.
+<img width="518" height="274" alt="image" src="https://github.com/user-attachments/assets/f4906f96-9103-4727-9cc2-1c262f63735c" />
+<img width="495" height="272" alt="image" src="https://github.com/user-attachments/assets/f0df1fcb-5f60-4af3-9d3e-0dd355a17442" />
+<img width="513" height="267" alt="image" src="https://github.com/user-attachments/assets/6c92ef41-f86d-40fb-b509-17354adda5fc" />
+<img width="1080" height="271" alt="image" src="https://github.com/user-attachments/assets/825b32a1-b939-4d9f-b7cf-4ca3522b0445" />
 
-<img width="3980" height="1050" alt="hybrid_complete_analysis" src="https://github.com/user-attachments/assets/475cd43c-00a7-4193-9551-b7521631c0f5" />
+### HYBRID (adaptive threshold)
+- Requests: ~157,736 (Aggregated)
+- Failures: ~30,401 (mostly writes; ≈95.76% write failure)
+- Throughput: ~131.6 req/s (Aggregated)
+- Read (timeline): Median ~11s, no read failures
+- Write (post): Median ~4.7s, high failure rate indicates write path falling back to PULL or unstable deployment
+- Behavior: Mixed results; current configuration likely routes many writes via PULL or threshold misconfiguration.
+<img width="526" height="272" alt="image" src="https://github.com/user-attachments/assets/1f8736f8-06ad-48db-923d-5e08c0cfd4ab" />
+<img width="502" height="260" alt="image" src="https://github.com/user-attachments/assets/1d874867-15be-43c2-a997-249fac28df30" />
+<img width="518" height="266" alt="image" src="https://github.com/user-attachments/assets/0b776419-abdd-49f1-95e1-d3515a09f200" />
+<img width="1086" height="274" alt="image" src="https://github.com/user-attachments/assets/e13bcbf4-8741-4f6b-ae9f-c4d4d54b44ee" />
 
-<img width="3980" height="1050" alt="pull_complete_analysis" src="https://github.com/user-attachments/assets/42959fdc-7340-43f9-9b1b-74d29890e5bd" />
+<img width="1436" height="616" alt="image" src="https://github.com/user-attachments/assets/c477ce39-62c2-4510-a587-c73cd07b2e13" />
 
-<img width="3934" height="1050" alt="push_complete_analysis" src="https://github.com/user-attachments/assets/3ed1405a-3a34-4f79-a2af-8e101321b053" />
+### Why Performance Differs
 
+- PUSH:
+  - Precomputed timelines reduce read-time work; SNS fanout amortizes cost at write time.
+  - Low median read latency and zero failures; tail latency increases during bursts due to queue/backfill, but remains stable overall.
 
-<img width="4772" height="790" alt="response_time_comparison" src="https://github.com/user-attachments/assets/3d634120-dd87-4f30-bca4-1b852f4afe00" />
+- PULL:
+  - Read-time aggregation scales poorly with follower counts; N+1 queries and cross-service fetches drive timeouts.
+  - Read latency grows with the number of followings and concurrency; frequent ALB/backend timeouts cause high failure rates, especially at scale. Write latency looks fine, but user experience is dominated by slow, failure-prone reads.
 
-
-<img width="4171" height="890" alt="rps_comparison" src="https://github.com/user-attachments/assets/228c39a6-387d-4014-8cca-5bcfa3c29514" />
-
-<img width="3780" height="700" alt="summary_table" src="https://github.com/user-attachments/assets/6028303a-80bd-4da1-af87-fb6e9fe36223" />
-
-<img width="4171" height="600" alt="throughput_bar_comparison" src="https://github.com/user-attachments/assets/ff3f751b-2c03-41c3-96c9-d08972c0fd33" />
-
+- HYBRID:
+  - Intended to route high-follower users via PULL and others via PUSH.
+  - High write failure rate indicates many writes still follow the PULL path (or fall back to it) and hit timeouts; reads show few failures but high median/tail latency
