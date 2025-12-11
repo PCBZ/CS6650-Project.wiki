@@ -118,7 +118,7 @@ Tests 200 users sending 2000 posts in total concurrently and right after the com
 - Throughput: ~131.6 req/s (Aggregated)
 - Read (timeline): Median ~11s, no read failures
 - Write (post): Median ~4.7s, high failure rate indicates write path falling back to PULL or unstable deployment
-- Behavior: Mixed results; current configuration likely routes many writes via PULL or threshold misconfiguration.
+- Behavior: Mixed results; current configuration likely routes many writes via PULL.
 <img width="526" height="272" alt="image" src="https://github.com/user-attachments/assets/1f8736f8-06ad-48db-923d-5e08c0cfd4ab" />
 <img width="502" height="260" alt="image" src="https://github.com/user-attachments/assets/1d874867-15be-43c2-a997-249fac28df30" />
 <img width="518" height="266" alt="image" src="https://github.com/user-attachments/assets/0b776419-abdd-49f1-95e1-d3515a09f200" />
